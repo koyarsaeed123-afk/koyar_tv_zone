@@ -47,8 +47,6 @@ http://avrstream.com:1935/live/SHARTV/playlist.m3u8
 http://avrstream.com:1935/live/ala-hd/playlist.m3u8
 #EXTINF:0 tvg-name="AVAR TV" tvg-logo="https://i.postimg.cc/PHF0gvx8/AVAR.png" group-title="KURDISH ",AVAR TV
 http://avrstream.com:1935/live/AvarTv/playlist.m3u8
-#EXTINF:0 tvg-name="Arifan DOC" tvg-logo="https://i.postimg.cc/fy795N2c/61036-AD6-DF14-45-C2-833-B-59628-C937591.png" group-title="KURDISH ",Arifan DOC
-https://v.redd.it/5eynmp69gj6f1/HLSPlaylist.m3u8
 #EXTINF:0 tvg-name="WAAR TV" tvg-logo="https://i.postimg.cc/jKbDVzn1/WAAR.png" group-title="KURDISH ",WAAR TV
 https://live.kwikmotion.com/waarmedialive/waarmedia.smil/waarmediapublish/waarmedia_240p/chunks.m3u8
 #EXTINF:0 tvg-name="DUHOK TV" tvg-logo="https://i.postimg.cc/vYtrJ7t3/duhok.png" group-title="KURDISH ",DUHOK TV
