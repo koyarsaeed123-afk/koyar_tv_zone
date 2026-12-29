@@ -134,6 +134,7 @@ var T = {
   channel: ['کەناڵ', 'Channel', 'قناة'], general: ['گشتی', 'General', 'عام'],
   noneFound: ['هیچ کەناڵێک نەدۆزرایەوە', 'No channels found', 'لم يتم العثور على قنوات'],
   loadError: ['هەڵە لە هێنانی فایلی کەناڵەکان', 'Could not load the channel list', 'تعذر تحميل قائمة القنوات'],
+  retrying: ['دووبارە پەیوەندی دەکرێتەوە...', 'Reconnecting...', 'جارٍ إعادة الاتصال...'],
   unavailable: ['پەخشی ئەم کەناڵە بەردەست نییە!', 'This channel is not available!', 'هذه القناة غير متوفرة!'],
   tapPlay: ['بۆ دەستپێکردنی پەخش کرتە بکە', 'Tap to start playing', 'اضغط لبدء البث'],
   noNumber: ['ئەم ژمارەیە نییە', 'No such number', 'هذا الرقم غير موجود'],
@@ -371,11 +372,29 @@ function power() {
   else openHome();
 }
 
+// ئەگەر کەناڵ ٣ چرکە وەستا، خۆی دووبارە دەیکاتەوە
+var wd = { time: 0, still: 0, started: false, failed: false, tries: 0 };
+function watch() {
+  if (!ready || asleep || document.hidden) return;
+  if (video.paused && wd.started && !video.ended && !wd.failed) return; // بە ئەنقەست وەستێنراوە
+  var now = video.currentTime;
+  if (now > 0 && now !== wd.time && !wd.failed) { wd.time = now; wd.still = 0; wd.started = true; wd.tries = 0; return; }
+  // ٣ چرکە؛ لە کاتی کردنەوەدا ١٠ چرکە؛ کەناڵی مردوو دوای ٣ هەوڵ هەر ١٥ چرکە
+  var limit = wd.tries >= 3 ? 15 : (wd.started || wd.failed) ? 3 : 10;
+  if (++wd.still < limit) return;
+  wd.tries++;
+  play(current, false);
+  flash('volume', t('retrying'), 2000);
+}
+setInterval(watch, 1000);
+
 // گۆڕینی کەناڵ: ڕادیۆکە ناکرێتەوە
 function play(index, banner) {
   if (!all.length) return;
   var to = (index + all.length) % all.length;
   if (banner && to !== current) last = current;
+  if (to !== current) wd.tries = 0;
+  wd.time = 0; wd.still = 0; wd.started = false; wd.failed = false;
   current = to;
   var c = all[current];
   try { localStorage.setItem('tv_last_index', current); } catch (e) {}
@@ -384,7 +403,7 @@ function play(index, banner) {
   if (hls) { hls.destroy(); hls = null; }
   $('error').style.display = 'none';
   var start = function () { video.play().catch(function (e) { if (e.name === 'NotAllowedError') flash('error', t('tapPlay'), 5000); }); };
-  var fail = function () { $('loader').style.display = 'none'; flash('error', t('unavailable'), 4000); };
+  var fail = function () { wd.failed = true; $('loader').style.display = 'none'; flash('error', t('unavailable'), 4000); };
 
   if (window.Hls && Hls.isSupported() && /\.(m3u8|ts)/.test(c.url)) {
     var retries = 0;
