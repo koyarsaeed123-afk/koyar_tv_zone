@@ -66,6 +66,9 @@ video{touch-action:none;-webkit-touch-callout:none}
 @media(orientation:portrait){#menu.open{top:32%;left:0;width:100%}#detail{display:none}#home button{font-size:16px}
 #info{grid-template-columns:auto 1fr;left:2%;right:2%;padding:10px}#clock{display:none}#num{font-size:28px;min-width:52px}#name{font-size:18px}}
 @media(max-height:500px){#menu.open{padding:6px;gap:6px;width:min(380px,70%)}#detail{display:none}.st{flex:none;height:36px}.title{font-size:14px;padding:4px 8px}.keys{font-size:11px;gap:4px 10px}#home{gap:8px}#home button{padding:8px}}
+#update{position:fixed;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;gap:16px;background:#030a1cee;z-index:8;text-align:center;padding:20px}
+#update button{width:min(320px,86%);font-size:18px;padding:14px}
+#upyes{background:#ffb52e;color:#000;font-weight:bold}
 </style>
 </head>
 <body>
@@ -75,6 +78,7 @@ video{touch-action:none;-webkit-touch-callout:none}
 <div id="volume" class="msg"></div>
 <div id="digits"></div>
 <div id="standby"></div>
+<div id="update"><h2>وەشانێکی نوێ بەردەستە</h2><button id="upyes">نوێکردنەوە (OK)</button><button id="upno">دواتر (Back)</button></div>
 <div id="info" class="panel"><div id="num"></div><div><div id="name"></div><div id="gname"></div><div id="tech"></div></div><div id="clock"></div></div>
 <div id="home"><h2>Kurdish TV</h2><div id="items" style="display:contents"></div></div>
 <div id="menu">
@@ -313,6 +317,7 @@ window.addEventListener('keydown', function (e) {
   if (code === 10009 || code === 461) k = 'Escape';
   // دوگمە ڕەنگاوڕەنگەکانی ڕیمۆت
   if (code === 403) k = 'r'; if (code === 404) k = 'g'; if (code === 405) k = 'y'; if (code === 406) k = 'b';
+  if (updating) { if (k === 'Enter') doUpdate(); else if (k === 'Escape' || k === 'Backspace') closeUpdate(); e.preventDefault(); return; }
   if (asleep) { if (k === 'Enter' || k === 'p') power(); e.preventDefault(); return; }
   if (homeOpen()) homeKey(k);
   else if (k === 'ContextMenu' || k === 'o') openHome();
@@ -349,6 +354,23 @@ document.querySelectorAll('[data-act]').forEach(function (b) {
   b.onclick = function () { acts[b.dataset.act](); b.blur(); };
 });
 $('standby').onclick = power;
+// ئاگادارکردنەوەی وەشانی نوێ (تەنها ئەپی ئەندرۆید)
+var updating = false;
+function closeUpdate() { updating = false; $('update').style.display = 'none'; }
+function doUpdate() { closeUpdate(); if (!Android.update()) flash('error', 'وێبگەڕ نەدۆزرایەوە', 5000); }
+(function () {
+  if (!window.Android || !Android.version) return;
+  $('upyes').onclick = doUpdate; $('upno').onclick = closeUpdate;
+  var x = new XMLHttpRequest();
+  x.open('GET', 'https://raw.githubusercontent.com/koyarsaeed123-afk/koyar_tv_zone/refs/heads/main/version.json?t=' + Date.now());
+  x.onload = function () {
+    try {
+      if (JSON.parse(x.responseText).version > Android.version()) { updating = true; $('update').style.display = 'flex'; }
+    } catch (e) {}
+  };
+  x.send();
+})();
+
 video.ondblclick = fullscreen;
 // مۆبایل: کرتە = لیست، ڕاکێشان بۆ سەرەوە/خوارەوە = گۆڕینی کەناڵ، پەنجە ڕاگرتن = مێنۆ
 var touch = window.matchMedia('(pointer: coarse)').matches, sx = 0, sy = 0, swiped = false;
@@ -376,6 +398,7 @@ fetch(M3U).then(function (r) { if (!r.ok) throw 0; return r.text(); }).then(pars
 if (location.hash === '#tv') document.body.classList.add('tv');
 window.tvKey = function (k) { window.dispatchEvent(new KeyboardEvent('keydown', { key: k })); };
 window.tvBack = function () {
+  if (updating) { closeUpdate(); return true; }
   if (asleep || homeOpen()) return false;
   if (isOpen()) closeMenu();
   else if ($('info').classList.contains('show')) $('info').classList.remove('show');
