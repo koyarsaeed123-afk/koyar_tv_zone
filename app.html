@@ -37,10 +37,10 @@ body.menu .btns,body.menu #loader{display:none}
 #num{font-size:40px;font-weight:bold;color:#ffd23f;min-width:80px;text-align:center}
 #name{font-size:24px;font-weight:bold}
 #gname,#tech{font-size:14px;color:#b9d1ff}
-#clock{font-size:22px;text-align:left}
+#clock{font-size:22px;text-align:end}
 .btns{position:fixed;top:14px;left:14px;display:flex;gap:8px;direction:ltr;z-index:4}
 button{background:#123a78dd;border:1px solid #7fa8e8;color:#fff;padding:8px 13px;border-radius:6px;cursor:pointer;font-size:14px}
-.msg{position:fixed;top:70px;left:50%;transform:translateX(-50%);padding:10px 20px;border-radius:6px;display:none;text-align:center;z-index:5}
+.msg{position:fixed;top:70px;left:50%;transform:translateX(-50%);padding:10px 20px;border-radius:6px;display:none;text-align:center;z-index:10}
 #error{background:#c0271b}
 #volume{background:#081a3c;border:2px solid #7fa8e8}
 #digits{position:fixed;top:30px;right:40px;font-size:54px;font-weight:bold;color:#6dffa8;text-shadow:0 0 8px #000;display:none;direction:ltr;z-index:5}
@@ -69,6 +69,18 @@ video{touch-action:none;-webkit-touch-callout:none}
 #update{position:fixed;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;gap:16px;background:#030a1cee;z-index:8;text-align:center;padding:20px}
 #update button{width:min(320px,86%);font-size:18px;padding:14px}
 #upyes{background:#ffb52e;color:#000;font-weight:bold}
+#home{overflow-y:auto;justify-content:safe center;padding:12px}
+#home.first{background:radial-gradient(circle at 50% 0,#163a78,#030a1c 70%)}
+#home button{flex:none}
+#lock{position:fixed;inset:0;display:none;flex-direction:column;align-items:center;justify-content:safe center;gap:12px;overflow-y:auto;padding:12px;background:#030a1c;z-index:9;text-align:center}
+#lock.open{display:flex}
+#dots{font-size:36px;letter-spacing:14px;color:#ffd23f;direction:ltr;min-height:46px}
+#pad{display:grid;grid-template-columns:repeat(3,76px);gap:8px;direction:ltr}
+#pad button{font-size:22px;padding:10px 0}
+#pad button.on,#langs button.on{background:#ffb52e;color:#000;font-weight:bold}
+#langs{display:flex;gap:8px}
+#lockmsg{color:#ff8a80;min-height:22px}
+@media(max-height:500px){#lock{gap:6px}#lock h2{font-size:18px}#dots{font-size:24px;min-height:30px}#pad{grid-template-columns:repeat(6,60px)}#pad button{font-size:18px;padding:6px 0}#home h2{margin:0;font-size:18px}#home button{font-size:15px;padding:6px}}
 </style>
 </head>
 <body>
@@ -78,19 +90,20 @@ video{touch-action:none;-webkit-touch-callout:none}
 <div id="volume" class="msg"></div>
 <div id="digits"></div>
 <div id="standby"></div>
-<div id="update"><h2>وەشانێکی نوێ بەردەستە</h2><button id="upyes">نوێکردنەوە (OK)</button><button id="upno">دواتر (Back)</button></div>
+<div id="update"><h2 data-t="upTitle"></h2><button id="upyes" data-t="upYes"></button><button id="upno" data-t="upNo"></button></div>
 <div id="info" class="panel"><div id="num"></div><div><div id="name"></div><div id="gname"></div><div id="tech"></div></div><div id="clock"></div></div>
+<div id="lock"><div id="langs"></div><h2>Kurdish TV</h2><div id="locktitle"></div><div id="dots"></div><div id="lockmsg"></div><div id="pad"></div></div>
 <div id="home"><h2>Kurdish TV</h2><div id="items" style="display:contents"></div></div>
 <div id="menu">
-  <div class="title panel"><span>لیستی کەناڵەکان</span><span id="group"></span><span id="time"></span></div>
+  <div class="title panel"><span data-t="listTitle"></span><span id="group"></span><span id="time"></span></div>
   <div class="box panel"><div id="rows"></div><div id="count"></div></div>
   <div class="side"><div id="detail" class="panel"></div></div>
   <div class="keys">
-    <button data-act="all"><i style="background:#e0352b"></i>هەموو</button>
-    <button data-act="favs"><i style="background:#2fb457"></i>دڵخوازەکان</button>
-    <button data-act="fav"><i style="background:#f2c200"></i>زیادکردن/لابردنی دڵخواز</button>
-    <button data-act="exit"><i style="background:#2f7de0"></i>داخستن</button>
-    <span>◀ ▶ گرووپ • OK بینین، دووبارە OK داخستن</span>
+    <button data-act="all"><i style="background:#e0352b"></i><span data-t="all"></span></button>
+    <button data-act="favs"><i style="background:#2fb457"></i><span data-t="favs"></span></button>
+    <button data-act="fav"><i style="background:#f2c200"></i><span data-t="toggleFav"></span></button>
+    <button data-act="exit"><i style="background:#2f7de0"></i><span data-t="close"></span></button>
+    <span data-t="hint"></span>
   </div>
 </div>
 <script>
@@ -111,13 +124,37 @@ if (window.tizen) {
 }
 </script>
 <script>
+var CODE = '2020', LANGS = ['ku', 'en', 'ar'], LNAMES = ['کوردی', 'English', 'العربية'];
+var T = {
+  all: ['هەموو', 'All', 'الكل'], allCh: ['هەموو کەناڵەکان', 'All channels', 'كل القنوات'],
+  favs: ['دڵخوازەکان', 'Favorites', 'المفضلة'], toggleFav: ['زیادکردن/لابردنی دڵخواز', 'Add/remove favorite', 'إضافة/إزالة من المفضلة'],
+  close: ['داخستن', 'Close', 'إغلاق'], listTitle: ['لیستی کەناڵەکان', 'Channel list', 'قائمة القنوات'],
+  hint: ['◀ ▶ گرووپ • OK بینین، دووبارە OK داخستن', '◀ ▶ group • OK watch, OK again to close', '◀ ▶ المجموعة • OK للمشاهدة، مرة أخرى للإغلاق'],
+  none: ['هیچ کەناڵێک نییە', 'No channels', 'لا توجد قنوات'], number: ['ژمارە', 'No.', 'رقم'], channels: ['کەناڵ', 'channels', 'قناة'],
+  channel: ['کەناڵ', 'Channel', 'قناة'], general: ['گشتی', 'General', 'عام'],
+  noneFound: ['هیچ کەناڵێک نەدۆزرایەوە', 'No channels found', 'لم يتم العثور على قنوات'],
+  loadError: ['هەڵە لە هێنانی فایلی کەناڵەکان', 'Could not load the channel list', 'تعذر تحميل قائمة القنوات'],
+  unavailable: ['پەخشی ئەم کەناڵە بەردەست نییە!', 'This channel is not available!', 'هذه القناة غير متوفرة!'],
+  tapPlay: ['بۆ دەستپێکردنی پەخش کرتە بکە', 'Tap to start playing', 'اضغط لبدء البث'],
+  noNumber: ['ئەم ژمارەیە نییە', 'No such number', 'هذا الرقم غير موجود'],
+  muted: ['بێدەنگ', 'Muted', 'صامت'], favAdded: ['★ زیادکرا بۆ دڵخوازەکان', '★ Added to favorites', '★ أضيفت إلى المفضلة'],
+  favRemoved: ['لە دڵخوازەکان لابرا', 'Removed from favorites', 'أزيلت من المفضلة'],
+  live: ['📺 کەناڵی ڕاستەوخۆ', '📺 Live TV', '📺 البث المباشر'], movies: ['🎬 فیلم', '🎬 Movies', '🎬 أفلام'], series: ['🎞 زنجیرە', '🎞 Series', '🎞 مسلسلات'],
+  soon: ['بەم زووانە بەردەست دەبێت', 'Coming soon', 'سيتوفر قريباً'],
+  favMenu: ['★ دڵخوازەکان', '★ Favorites', '★ المفضلة'], settings: ['⚙ ڕێکخستنەکان', '⚙ Settings', '⚙ الإعدادات'],
+  language: ['🌐 زمان', '🌐 Language', '🌐 اللغة'], infoTime: ['ماوەی زانیاری', 'Info time', 'مدة المعلومات'], sec: ['چرکە', 's', 'ثانية'],
+  alpha: ['ڕوونی لیست', 'List transparency', 'شفافية القائمة'], back: ['↩ گەڕانەوە', '↩ Back', '↩ رجوع'],
+  upTitle: ['وەشانێکی نوێ بەردەستە', 'A new version is available', 'يتوفر إصدار جديد'], upYes: ['نوێکردنەوە (OK)', 'Update (OK)', 'تحديث (OK)'],
+  upNo: ['دواتر (Back)', 'Later (Back)', 'لاحقاً (رجوع)'], noBrowser: ['وێبگەڕ نەدۆزرایەوە', 'No browser found', 'لم يتم العثور على متصفح'],
+  codeTitle: ['کۆدی کردنەوە بنووسە', 'Enter the access code', 'أدخل رمز الدخول'], wrong: ['کۆدەکە هەڵەیە', 'Wrong code', 'الرمز غير صحيح']
+};
+function t(k) { return T[k][Math.max(0, LANGS.indexOf(cfg.lang))]; }
 var M3U = "https://raw.githubusercontent.com/koyarsaeed123-afk/koyar_tv_zone/refs/heads/main/koyar.m3u";
-var ALL = "هەموو کەناڵەکان";
-var FAV = 'دڵخوازەکان', favs = [], last = null, typed = '', asleep = false;
+var favs = [], last = null, typed = '', asleep = false;
 try { favs = JSON.parse(localStorage.getItem('tv_favs')) || []; } catch (e) {}
-var SECS = [3, 5, 8], ALPHA = [0.5, 0.72, 0.92], cfg = { secs: 1, alpha: 1 }, page = 'main', pick = 0;
+var SECS = [3, 5, 8], ALPHA = [0.5, 0.72, 0.92], cfg = { secs: 1, alpha: 1, lang: 'ku' }, page = 'main', pick = 0;
 try { Object.assign(cfg, JSON.parse(localStorage.getItem('tv_cfg'))); } catch (e) {}
-var all = [], groups = [ALL], g = 0, list = [], cursor = 0, current = 0, hls = null, timers = {};
+var ready = false, typedCode = '', key = 0, all = [], groups = ['', ''], g = 0, list = [], cursor = 0, current = 0, hls = null, timers = {};
 var $ = function (id) { return document.getElementById(id); };
 var video = $('video'), menu = $('menu');
 
@@ -126,6 +163,13 @@ function flash(id, text, ms) { $(id).textContent = text; $(id).style.display = '
 function isOpen() { return menu.classList.contains('open'); }
 function pad(n) { return (n < 10 ? '0' : '') + n; }
 
+function groupName(i) { return i === 0 ? t('allCh') : i === 1 ? t('favs') : groups[i]; }
+function applyLang() {
+  document.documentElement.lang = cfg.lang;
+  document.documentElement.dir = cfg.lang === 'en' ? 'ltr' : 'rtl';
+  document.querySelectorAll('[data-t]').forEach(function (el) { el.textContent = t(el.dataset.t); });
+  if (all.length) draw();
+}
 function parse(data) {
   var cur = null, set = new Set();
   data.split('\n').forEach(function (line) {
@@ -133,16 +177,16 @@ function parse(data) {
     if (line.startsWith('#EXTINF:')) {
       var gm = line.match(/group-title="([^"]+)"/) || line.match(/group-title:([^,\n]+)/);
       var lm = line.match(/tvg-logo="([^"]+)"/) || line.match(/tvg-logo:([^,\n]+)/);
-      cur = { name: line.split(',').pop() || 'کەناڵ', group: gm ? gm[1].trim() : 'گشتی', logo: lm ? lm[1].trim() : '' };
+      cur = { name: line.split(',').pop() || t('channel'), group: gm ? gm[1].trim() : t('general'), logo: lm ? lm[1].trim() : '' };
     } else if (line.startsWith('http') && cur) {
       cur.url = line; all.push(cur); set.add(cur.group); cur = null;
     }
   });
-  if (!all.length) { flash('error', 'هیچ کەناڵێک نەدۆزرایەوە', 6000); return; }
-  groups = [ALL, FAV].concat(Array.from(set));
+  if (!all.length) { flash('error', t('noneFound'), 6000); return; }
+  groups = ['', ''].concat(Array.from(set));
   var saved = 0;
   try { saved = parseInt(localStorage.getItem('tv_last_index'), 10) || 0; } catch (e) {}
-  play(saved < all.length ? saved : 0, false);
+  current = saved < all.length ? saved : 0;
 }
 
 function setGroup(i) {
@@ -161,13 +205,13 @@ function mark() {
     if (a.top < b.top) box.scrollTop -= b.top - a.top; else if (a.bottom > b.bottom) box.scrollTop += a.bottom - b.bottom;
   }
   var d = $('detail'); d.innerHTML = '';
-  var t = document.createElement('strong'); t.textContent = c ? c.name : 'هیچ کەناڵێک نییە';
-  var p = document.createElement('div'); p.textContent = c ? 'ژمارە ' + (all.indexOf(c) + 1) + ' • ' + c.group : '';
-  d.append(t, p);
+  var title = document.createElement('strong'); title.textContent = c ? c.name : t('none');
+  var p = document.createElement('div'); p.textContent = c ? t('number') + ' ' + (all.indexOf(c) + 1) + ' • ' + c.group : '';
+  d.append(title, p);
 }
 function draw() {
-  $('group').textContent = '◀ ' + groups[g] + ' ▶';
-  $('count').textContent = list.length + ' کەناڵ';
+  $('group').textContent = '◀ ' + groupName(g) + ' ▶';
+  $('count').textContent = list.length + ' ' + t('channels');
   var box = $('rows'); box.innerHTML = '';
   list.forEach(function (c) {
     var st = document.createElement('div'), num = document.createElement('b'), name = document.createElement('span'), star = document.createElement('em');
@@ -202,22 +246,30 @@ function showInfo() {
   later('info', SECS[cfg.secs] * 1000, function () { $('info').classList.remove('show'); });
 }
 function homeOpen() { return $('home').classList.contains('open'); }
+function goLive(group) {
+  if (!all.length) { flash('error', t('loadError'), 3000); loadList(); return; }
+  closeHome(); g = group;
+  if (!ready) { ready = true; play(current, false); }
+  openMenu();
+}
 function items() {
   if (page === 'main') return [
-    ['📺 کەناڵەکان', function () { closeHome(); g = 0; openMenu(); }],
-    ['★ دڵخوازەکان', function () { closeHome(); openMenu(); setGroup(1); }],
-    ['⚙ ڕێکخستنەکان', function () { page = 'set'; pick = 0; drawHome(); }],
-    ['✕ داخستن', closeHome]
+    [t('live'), function () { goLive(0); }],
+    [t('movies'), function () { flash('volume', t('soon'), 2500); }],
+    [t('series'), function () { flash('volume', t('soon'), 2500); }],
+    [t('favMenu'), function () { goLive(1); }],
+    [t('settings'), function () { page = 'set'; pick = 0; drawHome(); }]
   ];
   return [
-    ['ماوەی زانیاری: ' + SECS[cfg.secs] + ' چرکە', function () { cfg.secs = (cfg.secs + 1) % SECS.length; save(); }],
-    ['ڕوونی لیست: ' + Math.round((1 - ALPHA[cfg.alpha]) * 100) + '%', function () { cfg.alpha = (cfg.alpha + 1) % ALPHA.length; save(); }],
-    ['↩ گەڕانەوە', function () { page = 'main'; pick = 2; drawHome(); }]
+    [t('language') + ': ' + LNAMES[LANGS.indexOf(cfg.lang)], function () { cfg.lang = LANGS[(LANGS.indexOf(cfg.lang) + 1) % 3]; save(); }],
+    [t('infoTime') + ': ' + SECS[cfg.secs] + ' ' + t('sec'), function () { cfg.secs = (cfg.secs + 1) % SECS.length; save(); }],
+    [t('alpha') + ': ' + Math.round((1 - ALPHA[cfg.alpha]) * 100) + '%', function () { cfg.alpha = (cfg.alpha + 1) % ALPHA.length; save(); }],
+    [t('back'), function () { page = 'main'; pick = 4; drawHome(); }]
   ];
 }
+function store() { try { localStorage.setItem('tv_cfg', JSON.stringify(cfg)); } catch (e) {} }
 function save() {
-  try { localStorage.setItem('tv_cfg', JSON.stringify(cfg)); } catch (e) {}
-  $('menu').style.setProperty('--alpha', ALPHA[cfg.alpha]); drawHome();
+  store(); $('menu').style.setProperty('--alpha', ALPHA[cfg.alpha]); applyLang(); drawHome();
 }
 function drawHome() {
   var box = $('items'); box.innerHTML = '';
@@ -227,15 +279,64 @@ function drawHome() {
     box.appendChild(b);
   });
 }
-function openHome() { closeMenu(); $('info').classList.remove('show'); page = 'main'; pick = 0; drawHome(); $('home').classList.add('open'); }
+function openHome() { closeMenu(); $('error').style.display = 'none'; $('info').classList.remove('show'); page = 'main'; pick = 0; drawHome(); $('home').classList.toggle('first', !ready); $('home').classList.add('open'); }
 function closeHome() { $('home').classList.remove('open'); }
 function homeKey(k) {
   var n = items().length;
   if (k === 'ArrowUp') pick = (pick + n - 1) % n;
   else if (k === 'ArrowDown') pick = (pick + 1) % n;
   else if (k === 'Enter' || k === ' ') return items()[pick][1]();
-  else if (k === 'Escape' || k === 'Backspace' || k === 'ContextMenu' || k === 'o') return closeHome();
+  else if (k === 'Escape' || k === 'Backspace' || k === 'ContextMenu' || k === 'o') {
+    if (page === 'set') { page = 'main'; pick = 4; } else { if (ready) closeHome(); return; }
+  }
   drawHome();
+}
+
+// کۆدی کردنەوە: تەنها یەک جار داوا دەکرێت
+var KEYS = ['1', '2', '3', '4', '5', '6', '7', '8', '9', '⌫', '0', 'OK'];
+function locked() { return $('lock').classList.contains('open'); }
+function drawLock() {
+  $('locktitle').textContent = t('codeTitle');
+  $('dots').textContent = typedCode.replace(/./g, '●');
+  var box = $('pad'); box.innerHTML = '';
+  KEYS.forEach(function (v, i) {
+    var b = document.createElement('button'); b.textContent = v; if (i === key) b.className = 'on';
+    b.onclick = function () { key = i; press(v); };
+    box.appendChild(b);
+  });
+  var langs = $('langs'); langs.innerHTML = '';
+  LANGS.forEach(function (l, i) {
+    var b = document.createElement('button'); b.textContent = LNAMES[i]; if (l === cfg.lang) b.className = 'on';
+    b.onclick = function () { cfg.lang = l; store(); applyLang(); $('lockmsg').textContent = ''; drawLock(); };
+    langs.appendChild(b);
+  });
+}
+function check() {
+  if (typedCode === CODE) {
+    try { localStorage.setItem('tv_ok', '1'); } catch (e) {}
+    $('lock').classList.remove('open'); openHome();
+  } else { typedCode = ''; $('lockmsg').textContent = t('wrong'); drawLock(); }
+}
+function press(v) {
+  $('lockmsg').textContent = '';
+  if (v === 'OK') return check();
+  if (v === '⌫') typedCode = typedCode.slice(0, -1); else typedCode = (typedCode + v).slice(0, CODE.length);
+  drawLock();
+  if (typedCode.length === CODE.length) check();
+}
+function lockKey(k) {
+  // لە ڕیزی سەرەوە ▲ زمان دەگۆڕێت
+  var cols = window.matchMedia('(max-height: 500px)').matches ? 6 : 3;
+  if (/^[0-9]$/.test(k)) return press(k);
+  if (k === 'Backspace') return press('⌫');
+  if (k === 'Enter' || k === ' ') return press(KEYS[key]);
+  if (k === 'ArrowLeft') key = (key + 11) % 12;
+  else if (k === 'ArrowRight') key = (key + 1) % 12;
+  else if (k === 'ArrowDown') key = (key + cols) % 12;
+  else if (k === 'ArrowUp') {
+    if (key < cols) { cfg.lang = LANGS[(LANGS.indexOf(cfg.lang) + 1) % 3]; store(); applyLang(); } else key -= cols;
+  }
+  drawLock();
 }
 $('menu').style.setProperty('--alpha', ALPHA[cfg.alpha]);
 function toggleFav() {
@@ -246,7 +347,7 @@ function toggleFav() {
   if (i >= 0) favs.splice(i, 1); else favs.push(c.url);
   try { localStorage.setItem('tv_favs', JSON.stringify(favs)); } catch (e) {}
   if (isOpen()) { setGroup(g); cursor = Math.max(0, Math.min(keep, list.length - 1)); mark(); }
-  else flash('volume', i >= 0 ? 'لە دڵخوازەکان لابرا' : '★ زیادکرا بۆ دڵخوازەکان', 1800);
+  else flash('volume', i >= 0 ? t('favRemoved') : t('favAdded'), 1800);
 }
 function recall() { if (last !== null) { play(last, true); if (isOpen()) setGroup(g); } }
 function digit(d) {
@@ -259,14 +360,15 @@ function tune() {
   clearTimeout(timers.digits);
   var n = parseInt(typed, 10); typed = ''; $('digits').style.display = 'none';
   if (n >= 1 && n <= all.length) { play(n - 1, true); if (isOpen()) setGroup(0); }
-  else flash('error', 'ئەم ژمارەیە نییە', 2000);
+  else flash('error', t('noNumber'), 2000);
 }
-function mute() { video.muted = !video.muted; flash('volume', video.muted ? '🔇 بێدەنگ' : '🔊', 1500); }
+function mute() { video.muted = !video.muted; flash('volume', video.muted ? '🔇 ' + t('muted') : '🔊', 1500); }
 function power() {
   asleep = !asleep;
   $('standby').style.display = asleep ? 'flex' : 'none';
   if (asleep) { closeHome(); closeMenu(); if (hls) { hls.destroy(); hls = null; } video.pause(); video.removeAttribute('src'); video.load(); $('loader').style.display = 'none'; tick(); $('standby').textContent = $('time').textContent; }
-  else play(current, true);
+  else if (ready) play(current, true);
+  else openHome();
 }
 
 // گۆڕینی کەناڵ: ڕادیۆکە ناکرێتەوە
@@ -281,8 +383,8 @@ function play(index, banner) {
 
   if (hls) { hls.destroy(); hls = null; }
   $('error').style.display = 'none';
-  var start = function () { video.play().catch(function (e) { if (e.name === 'NotAllowedError') flash('error', 'بۆ دەستپێکردنی پەخش کرتە بکە', 5000); }); };
-  var fail = function () { $('loader').style.display = 'none'; flash('error', 'پەخشی ئەم کەناڵە بەردەست نییە!', 4000); };
+  var start = function () { video.play().catch(function (e) { if (e.name === 'NotAllowedError') flash('error', t('tapPlay'), 5000); }); };
+  var fail = function () { $('loader').style.display = 'none'; flash('error', t('unavailable'), 4000); };
 
   if (window.Hls && Hls.isSupported() && /\.(m3u8|ts)/.test(c.url)) {
     var retries = 0;
@@ -319,6 +421,7 @@ window.addEventListener('keydown', function (e) {
   if (code === 403) k = 'r'; if (code === 404) k = 'g'; if (code === 405) k = 'y'; if (code === 406) k = 'b';
   if (updating) { if (k === 'Enter') doUpdate(); else if (k === 'Escape' || k === 'Backspace') closeUpdate(); e.preventDefault(); return; }
   if (asleep) { if (k === 'Enter' || k === 'p') power(); e.preventDefault(); return; }
+  if (locked()) { lockKey(k); e.preventDefault(); return; }
   if (homeOpen()) homeKey(k);
   else if (k === 'ContextMenu' || k === 'o') openHome();
   else if (/^[0-9]$/.test(k)) digit(k);
@@ -326,8 +429,8 @@ window.addEventListener('keydown', function (e) {
   else if (k === 'Enter' || k === ' ') open ? choose() : openMenu();
   else if (k === 'ArrowUp') open ? move(-1) : play(current + 1, true);
   else if (k === 'ArrowDown') open ? move(1) : play(current - 1, true);
-  else if (k === 'ArrowRight') open ? setGroup(g - 1) : volume(0.1);
-  else if (k === 'ArrowLeft') open ? setGroup(g + 1) : volume(-0.1);
+  else if (k === 'ArrowRight') open ? setGroup(g + (cfg.lang === 'en' ? 1 : -1)) : volume(0.1);
+  else if (k === 'ArrowLeft') open ? setGroup(g + (cfg.lang === 'en' ? -1 : 1)) : volume(-0.1);
   else if (k === 'PageUp' || code === 427) open ? move(-10) : play(current + 1, true);
   else if (k === 'PageDown' || code === 428) open ? move(10) : play(current - 1, true);
   else if (k === 'Escape' || k === 'Backspace') { if (open) closeMenu(); else if ($('info').classList.contains('show')) $('info').classList.remove('show'); else openHome(); }
@@ -357,7 +460,7 @@ $('standby').onclick = power;
 // ئاگادارکردنەوەی وەشانی نوێ (تەنها ئەپی ئەندرۆید)
 var updating = false;
 function closeUpdate() { updating = false; $('update').style.display = 'none'; }
-function doUpdate() { closeUpdate(); if (!Android.update()) flash('error', 'وێبگەڕ نەدۆزرایەوە', 5000); }
+function doUpdate() { closeUpdate(); if (!Android.update()) flash('error', t('noBrowser'), 5000); }
 (function () {
   if (!window.Android || !Android.version) return;
   $('upyes').onclick = doUpdate; $('upno').onclick = closeUpdate;
@@ -387,19 +490,45 @@ video.addEventListener('touchend', function (e) {
 });
 video.addEventListener('contextmenu', function (e) { e.preventDefault(); swiped = touch; openHome(); });
 $('group').onclick = function () { setGroup(g + 1); };
-$('home').onclick = function (e) { if (e.target === this) closeHome(); };
+$('home').onclick = function (e) { if (e.target === this && ready) closeHome(); };
 video.addEventListener('waiting', function () { $('loader').style.display = 'block'; });
 ['playing', 'canplay'].forEach(function (n) { video.addEventListener(n, function () { $('loader').style.display = 'none'; }); });
 
-fetch(M3U).then(function (r) { if (!r.ok) throw 0; return r.text(); }).then(parse)
-  .catch(function () { flash('error', 'هەڵە لە هێنانی فایلی کەناڵەکان', 6000); });
+var loading = false;
+function loadList() {
+  if (loading || all.length) return;
+  loading = true;
+  var x = new XMLHttpRequest(), done = false;
+  function fallback() {
+    if (done) return; done = true; loading = false;
+    var saved = null;
+    try { saved = localStorage.getItem('tv_m3u'); } catch (e) {}
+    if (saved) parse(saved); else flash('error', t('loadError'), 6000);
+  }
+  x.open('GET', M3U); x.timeout = 8000;
+  x.onload = function () {
+    if (x.status !== 200 || x.responseText.indexOf('#EXTINF') < 0) return fallback();
+    done = true; loading = false;
+    try { localStorage.setItem('tv_m3u', x.responseText); } catch (e) {}
+    parse(x.responseText);
+  };
+  x.onerror = x.ontimeout = fallback;
+  x.send();
+}
+
+applyLang();
+loadList();
+var unlocked = false;
+try { unlocked = localStorage.getItem('tv_ok') === '1'; } catch (e) {}
+if (unlocked) openHome(); else { $('lock').classList.add('open'); drawLock(); }
 
 // پەیوەندی لەگەڵ ئەپی ئەندرۆید تڤی
 if (location.hash === '#tv') document.body.classList.add('tv');
 window.tvKey = function (k) { window.dispatchEvent(new KeyboardEvent('keydown', { key: k })); };
 window.tvBack = function () {
   if (updating) { closeUpdate(); return true; }
-  if (asleep || homeOpen()) return false;
+  if (asleep || locked()) return false;
+  if (homeOpen()) { if (page === 'set') { page = 'main'; pick = 4; drawHome(); return true; } return false; }
   if (isOpen()) closeMenu();
   else if ($('info').classList.contains('show')) $('info').classList.remove('show');
   else openHome();
