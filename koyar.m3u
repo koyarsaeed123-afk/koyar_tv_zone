@@ -47,7 +47,7 @@ https://stream.badinan.xyz/welat/tv/chunklist_w1837953111.m3u8
 https://183.giatvcdn.com/ssh101/ssh101/raftv/playlist.m3u8
 #EXTINF:-1 tvg-name="Soz TV" group-title="KURDISH",Soz TV
 https://183.giatvcdn.com/giatv/giatv-sozetv/sozetv/playlist.m3u8
-#EXTINF:-1 tvg-name="Biner TV Zaxo" group-title="KURDISH",Biner TV Zaxo
+#EXTINF:-1 tvg-name="Biner TV Zaxo" group-title="SPORT",Biner TV Zaxo
 https://183.giatvcdn.com/ssh101/ssh101/binertvzaxo/playlist.m3u8
 #EXTINF:-1 tvg-name="Sada TV" group-title="KURDISH",Sada TV
 http://sada-hd.ddns.net:40/live/sadatv/tracks-v1a1/mono.m3u8
@@ -137,3 +137,9 @@ https://ncdn.telewebion.ir/atrak/live/playlist.m3u8
 https://ncdn.telewebion.ir/azarbayjangharbi/live/playlist.m3u8
 #EXTINF:-1 tvg-name="Al Iraqia Sport" group-title="SPORT",Al Iraqia Sport
 https://imn-live.esite-lab.com/hls/iraqia-sports-1.m3u8
+#EXTINF:-1 tvg-name="Bahrain Sports 1" group-title="SPORT",Bahrain Sports 1
+https://5c7b683162943.streamlock.net/live/ngrp:sportsone_all/playlist.m3u8
+#EXTINF:-1 tvg-name="Bahrain Sports 2" group-title="SPORT",Bahrain Sports 2
+https://5c7b683162943.streamlock.net/live/ngrp:bahrainsportstwo_all/playlist.m3u8
+#EXTINF:-1 tvg-name="Oman Sports" group-title="SPORT",Oman Sports
+https://partneta.cdn.mgmlcdn.com/omsport/smil:omsport.stream.smil/chunklist.m3u8
