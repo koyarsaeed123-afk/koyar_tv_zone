@@ -141,3 +141,9 @@ https://5c7b683162943.streamlock.net/live/ngrp:sportsone_all/playlist.m3u8
 https://5c7b683162943.streamlock.net/live/ngrp:bahrainsportstwo_all/playlist.m3u8
 #EXTINF:-1 tvg-name="Oman Sports" group-title="SPORT",Oman Sports
 https://partneta.cdn.mgmlcdn.com/omsport/smil:omsport.stream.smil/chunklist.m3u8
+#EXTINF:-1 tvg-name="Gewher HD" group-title="KURDISH",Gewher HD
+https://gewher-hd.s.gy/gewher-hd.m3u8
+#EXTINF:-1 tvg-name="Gewher Kids" group-title="Kids",Gewher Kids
+https://gewher-hd.s.gy/gewher-hd-kids.m3u8
+#EXTINF:-1 tvg-name="Gewher Sport" group-title="SPORT",Gewher Sport
+https://gewher-hd.s.gy/gewher-live-sport.m3u8
