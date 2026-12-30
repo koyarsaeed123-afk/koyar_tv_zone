@@ -24,7 +24,7 @@ https://canli.sercemtv.com.tr/hls/0/stream.m3u8
 #EXTINF:-1 tvg-name="TRT Kurdi" tvg-logo="https://i.postimg.cc/Skh5bzhg/TRT.png" group-title="KURDISH",TRT Kurdi
 https://tv-trtkurdi.medya.trt.com.tr/master_720.m3u8
 #EXTINF:-1 tvg-name="Waar TV" tvg-logo="https://i.postimg.cc/jKbDVzn1/WAAR.png" group-title="KURDISH",Waar TV
-https://live.kwikmotion.com/waarmedialive/waarmedia.smil/waarmediapublish/waarmedia_240p/chunks.m3u8
+https://live.kwikmotion.com/waarmedialive/waarmedia.smil/waarmediapublish/waarmedia_source/chunks.m3u8
 #EXTINF:-1 tvg-name="ISHTAR TV" tvg-logo="https://i.postimg.cc/gzCxv2tk/ISHTAR.png" group-title="KURDISH",ISHTAR TV
 http://ishtartv.badinan.xyz:1935/live/iShtarHD/playlist.m3u8
 #EXTINF:-1 tvg-name="EUROKURD" tvg-logo="https://i.postimg.cc/08Vjd4K2/EKURD.png" group-title="KURDISH",EUROKURD
@@ -35,8 +35,6 @@ https://cdn.karwan.tv/infinity-tv/tracks-v1a1/mono.m3u8
 http://avrstream.com:1935/live/HormzyarHD/playlist.m3u8
 #EXTINF:-1 tvg-name="ALA" tvg-logo="https://i.postimg.cc/54qVhXT2/ALA.png" group-title="KURDISH",ALA
 http://avrstream.com:1935/live/ala-hd/playlist.m3u8
-#EXTINF:-1 tvg-name="DUHOK TV" tvg-logo="https://i.postimg.cc/vYtrJ7t3/duhok.png" group-title="KURDISH",DUHOK TV
-https://derste247liveint.akamaized.net/hls/live/662735/daserste_int/master.m3u8
 #EXTINF:-1 tvg-name="KHAK HD" group-title="KURDISH",KHAK HD
 http://khakhd.ddns.net:1935/stream/khakhd/playlist.m3u8
 #EXTINF:-1 tvg-name="SHNA TV" group-title="KURDISH",SHNA TV
