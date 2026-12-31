@@ -603,14 +603,29 @@ $('cclose').onclick = closeCheck;
 var updating = false;
 function closeUpdate() { updating = false; $('update').style.display = 'none'; }
 function doUpdate() { closeUpdate(); if (!Android.update()) flash('error', t('noBrowser'), 5000); }
+// ئەپی وەشان ٥ بەرەوژوور باری دابەزاندن لێرەوە دەنێرێت
+window.tvUpdate = function (state, n) {
+  var m = { load: ['دادەبەزێت…', 'Downloading…', 'جارٍ التنزيل…'],
+    allow: ['ڕێگە بە ئەپەکە بدە، پاشان دووبارە بیکەرەوە', 'Allow this app, then open it again', 'اسمح للتطبيق ثم أعد فتحه'],
+    fail: ['ئەپدەیت سەرکەوتوو نەبوو', 'Update failed', 'فشل التحديث'] }[state];
+  var i = { ku: 0, en: 1, ar: 2 }[document.documentElement.lang] || 0;
+  flash('error', m[i] + (n ? ' ' + n + (state === 'load' ? '%' : '') : ''), state === 'load' ? 40000 : 10000);
+};
 (function () {
   if (!window.Android || !Android.version) return;
+  // ژمارەی وەشان لە خوارەوەی سەرەتا: ئەپ / سێرڤەر
+  var ver = document.createElement('div');
+  ver.style.cssText = 'position:absolute;bottom:8px;left:12px;color:#8a93b0;font-size:13px;direction:ltr';
+  ver.textContent = 'v' + Android.version() + ' / ?';
+  $('home').appendChild(ver);
   $('upyes').onclick = doUpdate; $('upno').onclick = closeUpdate;
   var x = new XMLHttpRequest();
   x.open('GET', 'https://raw.githubusercontent.com/koyarsaeed123-afk/koyar_tv_zone/refs/heads/main/version.json?t=' + Date.now());
   x.onload = function () {
     try {
-      if (JSON.parse(x.responseText).version > Android.version()) { updating = true; $('update').style.display = 'flex'; }
+      var last = JSON.parse(x.responseText).version;
+      ver.textContent = 'v' + Android.version() + ' / ' + last;
+      if (last > Android.version()) { updating = true; $('update').style.display = 'flex'; }
     } catch (e) {}
   };
   x.send();
