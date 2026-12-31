@@ -9,9 +9,9 @@
 <style>
 *{box-sizing:border-box;margin:0;padding:0;font-family:system-ui,sans-serif;user-select:none}
 html,body{height:100%;background:#000;color:#fff;overflow:hidden}
-video{position:fixed;inset:0;width:100%;height:100%;object-fit:contain}
+video{position:fixed;top:0;right:0;bottom:0;left:0;width:100%;height:100%;object-fit:contain}
 .panel{background:linear-gradient(#123a78,#081a3c);border:2px solid #7fa8e8;border-radius:6px;box-shadow:0 8px 30px #000a}
-#menu{position:fixed;inset:0;display:none;background:linear-gradient(135deg,#0a2250,#030a1c);padding:2vh 2vw;grid-template-columns:minmax(0,46%) minmax(0,1fr);grid-template-rows:auto minmax(0,1fr) auto;gap:2vh 2vw}
+#menu{position:fixed;top:0;right:0;bottom:0;left:0;display:none;background:linear-gradient(135deg,#0a2250,#030a1c);padding:2vh 2vw;grid-template-columns:minmax(0,46%) minmax(0,1fr);grid-template-rows:auto minmax(0,1fr) auto;gap:2vh 2vw}
 #menu.open{display:grid}
 .title{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;padding:8px 16px;font-weight:bold;font-size:19px}
 #group{color:#ffd23f}
@@ -45,35 +45,35 @@ button{background:#123a78dd;border:1px solid #7fa8e8;color:#fff;padding:8px 13px
 #error{background:#c0271b}
 #volume{background:#081a3c;border:2px solid #7fa8e8}
 #digits{position:fixed;top:30px;right:40px;font-size:54px;font-weight:bold;color:#6dffa8;text-shadow:0 0 8px #000;display:none;direction:ltr;z-index:5}
-#standby{position:fixed;inset:0;background:#000;display:none;align-items:center;justify-content:center;font-size:64px;color:#c0271b;z-index:9;cursor:pointer;direction:ltr}
+#standby{position:fixed;top:0;right:0;bottom:0;left:0;background:#000;display:none;align-items:center;justify-content:center;font-size:64px;color:#c0271b;z-index:9;cursor:pointer;direction:ltr}
 #loader{display:none;position:fixed;top:50%;left:50%;width:54px;height:54px;margin:-27px;border:4px solid #123a78;border-top-color:#ffd23f;border-radius:50%;animation:spin .8s linear infinite}
 @keyframes spin{to{transform:rotate(360deg)}}
 @media(max-width:700px){#menu{grid-template-columns:1fr;grid-template-rows:auto 30vh minmax(0,1fr) auto}.side{grid-row:2}#detail{display:none}body.menu video{width:96vw;height:30vh}.keys{font-size:12px}}
 body.tv .btns{display:none}
-#menu.open{display:flex;flex-direction:column;right:0;left:auto;width:min(440px,100%);padding:14px;gap:10px;background:rgba(6,16,38,var(--alpha,.72))}
+#menu.open{display:flex;flex-direction:column;right:0;left:auto;width:100%;max-width:440px;padding:14px;gap:10px;background:rgba(6,16,38,var(--alpha,.72))}
 #menu .panel{background:transparent;box-shadow:none}
 #menu .box{flex:1}
 .title{flex-wrap:wrap;gap:6px}
 #detail{padding:8px 14px}
-body.menu video{inset:0;left:0;top:0;width:100%;height:100%;z-index:auto;border:0}
+body.menu video{top:0;right:0;bottom:0;left:0;left:0;top:0;width:100%;height:100%;z-index:auto;border:0}
 body.menu #loader{display:block;visibility:hidden}
-#home{position:fixed;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:#030a1ccc;z-index:6}
+#home{position:fixed;top:0;right:0;bottom:0;left:0;display:none;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:#030a1ccc;z-index:6}
 #home.open{display:flex}
 #home h2{color:#ffd23f;margin-bottom:8px}
-#home button{width:min(360px,86%);font-size:18px;padding:14px}
+#home button{width:86%;max-width:360px;font-size:18px;padding:14px}
 #home button.on{background:linear-gradient(#ffb52e,#e2860a);color:#000;font-weight:bold}
 #group{cursor:pointer}
 video{touch-action:none;-webkit-touch-callout:none}
 @media(orientation:portrait){#menu.open{top:32%;left:0;width:100%}#detail{display:none}#home button{font-size:16px}
 #info{grid-template-columns:auto 1fr;left:2%;right:2%;padding:10px}#clock{display:none}#num{font-size:28px;min-width:52px}#name{font-size:18px}}
-@media(max-height:500px){#menu.open{padding:6px;gap:6px;width:min(380px,70%)}#detail{display:none}.st{flex:none;height:36px}.title{font-size:14px;padding:4px 8px}.keys{font-size:11px;gap:4px 10px}#home{gap:8px}#home button{padding:8px}}
-#update{position:fixed;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;gap:16px;background:#030a1cee;z-index:8;text-align:center;padding:20px}
-#update button{width:min(320px,86%);font-size:18px;padding:14px}
+@media(max-height:500px){#menu.open{padding:6px;gap:6px;width:70%;max-width:380px}#detail{display:none}.st{flex:none;height:36px}.title{font-size:14px;padding:4px 8px}.keys{font-size:11px;gap:4px 10px}#home{gap:8px}#home button{padding:8px}}
+#update{position:fixed;top:0;right:0;bottom:0;left:0;display:none;flex-direction:column;align-items:center;justify-content:center;gap:16px;background:#030a1cee;z-index:8;text-align:center;padding:20px}
+#update button{width:86%;max-width:320px;font-size:18px;padding:14px}
 #upyes{background:#ffb52e;color:#000;font-weight:bold}
 #home{overflow-y:auto;justify-content:safe center;padding:12px}
 #home.first{background:radial-gradient(circle at 50% 0,#163a78,#030a1c 70%)}
 #home button{flex:none}
-#lock{position:fixed;inset:0;display:none;flex-direction:column;align-items:center;justify-content:safe center;gap:12px;overflow-y:auto;padding:12px;background:#030a1c;z-index:9;text-align:center}
+#lock{position:fixed;top:0;right:0;bottom:0;left:0;display:none;flex-direction:column;align-items:center;justify-content:safe center;gap:12px;overflow-y:auto;padding:12px;background:#030a1c;z-index:9;text-align:center}
 #lock.open{display:flex}
 #dots{font-size:36px;letter-spacing:14px;color:#ffd23f;direction:ltr;min-height:46px}
 #pad{display:grid;grid-template-columns:repeat(3,76px);gap:8px;direction:ltr}
@@ -133,17 +133,38 @@ button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 @media(orientation:portrait){#menu.open{border-left:0;border-top:2px solid var(--gold);border-radius:22px 22px 0 0}#home button{min-height:48px}#num{padding:2px 8px}#info{gap:6px 12px}}
 @media(max-height:500px){.st{height:36px;margin-bottom:2px}.title{padding:5px 10px}#home button{min-height:0}#home h2,#lock h2{font-size:18px}#home h2::before,#lock h2::before,#home h2::after,#lock h2::after{display:none}.keys button{padding:3px 8px}}
 @media(prefers-reduced-motion:reduce){button{transition:none}}
+#check{position:fixed;top:0;right:0;bottom:0;left:0;display:none;overflow-y:auto;background:#070b1a;z-index:11;padding:20px;text-align:center;line-height:1.8;user-select:text}
+#check h3{color:var(--gold)}
+.st img,.st u{width:42px;height:30px;flex:none;object-fit:contain;background:#000;border-radius:7px;padding:2px;text-decoration:none;text-align:center;line-height:26px;font-weight:700;color:#ffc53d}
+@media(max-height:500px){.st img,.st u{width:36px;height:27px;line-height:23px}}
+/* ===== فول سکرین و چوارگۆشە ===== */
+#loader{width:120px;height:30px;margin:-15px 0 0 -60px;border:0;animation:none;text-align:center;direction:ltr}
+#loader i{display:inline-block;width:14px;height:14px;margin:8px 7px;border-radius:50%;background:#ffc53d;animation:dot 1s infinite ease-in-out}
+#loader i:nth-child(2){animation-delay:.15s;background:#fff}#loader i:nth-child(3){animation-delay:.3s;background:#2fb457}
+@keyframes dot{0%,80%,100%{transform:scale(.5);opacity:.4}40%{transform:scale(1.2);opacity:1}}
+#home,#home.first{background:#0a1030;background:radial-gradient(ellipse at 50% 0,#2a3d8f,#111a3a 40%,#070b1a)}
+#items{display:flex!important;flex-direction:row;flex-wrap:wrap;justify-content:center;align-content:center;width:100%;flex:none}
+#home #items button{display:flex;flex-direction:column;align-items:center;justify-content:center;width:17vw;height:17vw;margin:.9vw;padding:8px;font-size:1.7vw;border-radius:18px;max-width:none}
+#home #items button b{display:block;font-size:5vw;font-weight:400;margin-bottom:1vw}
+#home.set #items{flex-direction:column;align-items:center}
+#home.set #items button{flex-direction:row;width:60%;height:auto;min-height:48px;margin:6px;font-size:18px}
+#home.set #items button b{font-size:20px;margin:0 8px}
+#menu .box{flex:1 1 0;min-height:0;overflow:hidden}
+#rows{flex:1 1 0;min-height:0;overflow-y:auto}
+@media(orientation:portrait){#home #items button{width:42vw;height:34vw;font-size:4vw}#home #items button b{font-size:10vw}#home.set #items button{width:92%;height:auto;font-size:16px}}
+@media(orientation:landscape) and (max-height:500px){#home h2{display:none}}
 </style>
 </head>
 <body>
-<video id="video" autoplay playsinline></video>
-<div id="loader"></div>
+<video id="video" autoplay playsinline poster="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"></video>
+<div id="loader"><i></i><i></i><i></i></div>
 <div id="error" class="msg"></div>
 <div id="volume" class="msg"></div>
 <div id="digits"></div>
 <div id="standby"></div>
 <div id="update"><h2 data-t="upTitle"></h2><button id="upyes" data-t="upYes"></button><button id="upno" data-t="upNo"></button></div>
 <div id="info" class="panel"><div id="num"></div><div><div id="name"></div><div id="gname"></div><div id="tech"></div></div><div id="clock"></div></div>
+<div id="check"><h3 id="chead"></h3><div id="cbad"></div><button id="cclose" data-t="close"></button></div>
 <div id="lock"><div id="langs"></div><h2>Kurdish TV</h2><div id="locktitle"></div><div id="dots"></div><div id="lockmsg"></div><div id="pad"></div></div>
 <div id="home"><h2>Kurdish TV</h2><div id="items" style="display:contents"></div></div>
 <div id="menu">
@@ -186,6 +207,7 @@ var T = {
   channel: ['کەناڵ', 'Channel', 'قناة'], general: ['گشتی', 'General', 'عام'],
   noneFound: ['هیچ کەناڵێک نەدۆزرایەوە', 'No channels found', 'لم يتم العثور على قنوات'],
   loadError: ['هەڵە لە هێنانی فایلی کەناڵەکان', 'Could not load the channel list', 'تعذر تحميل قائمة القنوات'],
+  check: ['پشکنینی کەناڵەکان', 'Check channels', 'فحص القنوات'], bad: ['کار ناکەن', 'not working', 'لا تعمل'], checking: ['دەپشکنرێت', 'Checking', 'جارٍ الفحص'],
   retrying: ['دووبارە پەیوەندی دەکرێتەوە...', 'Reconnecting...', 'جارٍ إعادة الاتصال...'],
   unavailable: ['پەخشی ئەم کەناڵە بەردەست نییە!', 'This channel is not available!', 'هذه القناة غير متوفرة!'],
   tapPlay: ['بۆ دەستپێکردنی پەخش کرتە بکە', 'Tap to start playing', 'اضغط لبدء البث'],
@@ -262,6 +284,13 @@ function mark() {
   var p = document.createElement('div'); p.textContent = c ? t('number') + ' ' + (all.indexOf(c) + 1) + ' • ' + c.group : '';
   d.append(title, p);
 }
+function logoEl(c) {
+  var blank = function () { var u = document.createElement('u'); u.textContent = c.name.trim().charAt(0).toUpperCase(); return u; };
+  if (!c.logo) return blank();
+  var img = document.createElement('img'); img.loading = 'lazy'; img.alt = ''; img.src = c.logo;
+  img.onerror = function () { this.replaceWith(blank()); };
+  return img;
+}
 function draw() {
   $('group').textContent = '◀ ' + groupName(g) + ' ▶';
   $('count').textContent = list.length + ' ' + t('channels');
@@ -270,7 +299,7 @@ function draw() {
     var st = document.createElement('div'), num = document.createElement('b'), name = document.createElement('span'), star = document.createElement('em');
     st.className = 'st' + (c === all[current] ? ' now' : '');
     num.textContent = pad(all.indexOf(c) + 1); name.textContent = c.name; star.textContent = favs.indexOf(c.url) >= 0 ? '★' : '';
-    st.append(num, name, star);
+    st.append(num, logoEl(c), name, star);
     st.onclick = function () { cursor = list.indexOf(c); choose(); };
     box.appendChild(st);
   });
@@ -317,6 +346,7 @@ function items() {
     [t('language') + ': ' + LNAMES[LANGS.indexOf(cfg.lang)], function () { cfg.lang = LANGS[(LANGS.indexOf(cfg.lang) + 1) % 3]; save(); }],
     [t('infoTime') + ': ' + SECS[cfg.secs] + ' ' + t('sec'), function () { cfg.secs = (cfg.secs + 1) % SECS.length; save(); }],
     [t('alpha') + ': ' + Math.round((1 - ALPHA[cfg.alpha]) * 100) + '%', function () { cfg.alpha = (cfg.alpha + 1) % ALPHA.length; save(); }],
+    [t('check'), runCheck, '🔍'],
     [t('back'), function () { page = 'main'; pick = 4; drawHome(); }]
   ];
 }
@@ -327,7 +357,10 @@ function save() {
 function drawHome() {
   var box = $('items'); box.innerHTML = '';
   items().forEach(function (it, i) {
-    var b = document.createElement('button'); b.textContent = it[0]; if (i === pick) b.className = 'on';
+    var b = document.createElement('button'), at = it[0].indexOf(' '), icon = document.createElement('b'), label = document.createElement('span');
+    var hasIcon = at > 0 && it[0].charCodeAt(0) > 0x2000 && !/[\u0600-\u06FF]/.test(it[0].slice(0, at));
+    icon.textContent = hasIcon ? it[0].slice(0, at) : ''; label.textContent = hasIcon ? it[0].slice(at + 1) : it[0];
+    b.append(icon, label); if (i === pick) b.className = 'on';
     b.onclick = function () { pick = i; it[1](); };
     box.appendChild(b);
   });
@@ -335,7 +368,9 @@ function drawHome() {
 function openHome() { closeMenu(); $('error').style.display = 'none'; $('info').classList.remove('show'); page = 'main'; pick = 0; drawHome(); $('home').classList.toggle('first', !ready); $('home').classList.add('open'); }
 function closeHome() { $('home').classList.remove('open'); }
 function homeKey(k) {
-  var n = items().length;
+  var n = items().length, en = cfg.lang === 'en';
+  if (k === (en ? 'ArrowRight' : 'ArrowLeft')) k = 'ArrowDown';
+  else if (k === (en ? 'ArrowLeft' : 'ArrowRight')) k = 'ArrowUp';
   if (k === 'ArrowUp') pick = (pick + n - 1) % n;
   else if (k === 'ArrowDown') pick = (pick + 1) % n;
   else if (k === 'Enter' || k === ' ') return items()[pick][1]();
@@ -345,6 +380,40 @@ function homeKey(k) {
   drawHome();
 }
 
+// پشکنینی کەناڵەکان: یەک یەک لیستی پەخشەکە دەهێنێت
+var checkRun = 0;
+function checking() { return $('check').style.display === 'block'; }
+function closeCheck() { checkRun++; $('check').style.display = 'none'; }
+function probe(url, depth, done) {
+  var x = new XMLHttpRequest(), ended = false;
+  function end(ok) { if (!ended) { ended = true; done(ok); } }
+  x.open('GET', url); x.timeout = 8000;
+  x.onerror = x.ontimeout = function () { end(false); };
+  x.onload = function () {
+    var body = x.responseText;
+    if (x.status >= 400 || body.indexOf('#EXTM3U') < 0) return end(false);
+    if (body.indexOf('#EXT-X-STREAM-INF') < 0 || depth > 1) return end(body.indexOf('#EXTINF') >= 0);
+    var next = body.split('\n').map(function (l) { return l.trim(); }).filter(function (l) { return l && l.charAt(0) !== '#'; })[0];
+    if (!next) return end(false);
+    ended = true; probe(new URL(next, x.responseURL || url).href, depth + 1, done);
+  };
+  x.send();
+}
+function runCheck() {
+  var run = ++checkRun, i = 0, bad = 0;
+  $('check').style.display = 'block'; $('cbad').innerHTML = '';
+  (function next() {
+    if (run !== checkRun) return;
+    $('chead').textContent = (i < all.length ? t('checking') + ' ' + i + ' / ' + all.length + ' — ' : '✅ ' + all.length + ' — ') + bad + ' ' + t('bad');
+    if (i >= all.length) return;
+    var c = all[i++];
+    probe(c.url, 0, function (ok) {
+      if (run !== checkRun) return;
+      if (!ok) { bad++; var d = document.createElement('div'); d.textContent = '❌ ' + c.name; $('cbad').appendChild(d); }
+      next();
+    });
+  })();
+}
 // کۆدی کردنەوە: تەنها یەک جار داوا دەکرێت
 var KEYS = ['1', '2', '3', '4', '5', '6', '7', '8', '9', '⌫', '0', 'OK'];
 function locked() { return $('lock').classList.contains('open'); }
@@ -455,7 +524,7 @@ function play(index, banner) {
   if (hls) { hls.destroy(); hls = null; }
   $('error').style.display = 'none';
   var start = function () { video.play().catch(function (e) { if (e.name === 'NotAllowedError') flash('error', t('tapPlay'), 5000); }); };
-  var fail = function () { wd.failed = true; $('loader').style.display = 'none'; flash('error', t('unavailable'), 4000); };
+  var fail = function () { wd.failed = true; $('loader').style.display = 'none'; flash('error', t(wd.tries < 3 ? 'retrying' : 'unavailable'), 4000); };
 
   if (window.Hls && Hls.isSupported() && /\.(m3u8|ts)/.test(c.url)) {
     var retries = 0;
@@ -492,6 +561,7 @@ window.addEventListener('keydown', function (e) {
   if (code === 403) k = 'r'; if (code === 404) k = 'g'; if (code === 405) k = 'y'; if (code === 406) k = 'b';
   if (updating) { if (k === 'Enter') doUpdate(); else if (k === 'Escape' || k === 'Backspace') closeUpdate(); e.preventDefault(); return; }
   if (asleep) { if (k === 'Enter' || k === 'p') power(); e.preventDefault(); return; }
+  if (checking()) { if (k === 'Enter' || k === 'Escape' || k === 'Backspace') closeCheck(); else if (k === 'ArrowDown') $('check').scrollTop += 100; else if (k === 'ArrowUp') $('check').scrollTop -= 100; e.preventDefault(); return; }
   if (locked()) { lockKey(k); e.preventDefault(); return; }
   if (homeOpen()) homeKey(k);
   else if (k === 'ContextMenu' || k === 'o') openHome();
@@ -528,6 +598,7 @@ document.querySelectorAll('[data-act]').forEach(function (b) {
   b.onclick = function () { acts[b.dataset.act](); b.blur(); };
 });
 $('standby').onclick = power;
+$('cclose').onclick = closeCheck;
 // ئاگادارکردنەوەی وەشانی نوێ (تەنها ئەپی ئەندرۆید)
 var updating = false;
 function closeUpdate() { updating = false; $('update').style.display = 'none'; }
@@ -598,6 +669,7 @@ if (location.hash === '#tv') document.body.classList.add('tv');
 window.tvKey = function (k) { window.dispatchEvent(new KeyboardEvent('keydown', { key: k })); };
 window.tvBack = function () {
   if (updating) { closeUpdate(); return true; }
+  if (checking()) { closeCheck(); return true; }
   if (asleep || locked()) return false;
   if (homeOpen()) { if (page === 'set') { page = 'main'; pick = 4; drawHome(); return true; } return false; }
   if (isOpen()) closeMenu();
